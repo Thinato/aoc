@@ -1,0 +1,10 @@
+#!/bin/sh
+# usage: ./run <day> [suffix]
+#   ./run 1        builds day1, runs it with stdin from inputs/day1
+#   ./run 1 test   same, with inputs/day1-test
+set -e
+cd "$(dirname "$0")"
+day=${1:?usage: ./run <day> [suffix]}
+[ -f build/build.ninja ] || cmake -S . -B build -G Ninja > /dev/null
+cmake --build build --target "day$day"
+exec "./build/day$day" < "inputs/day$day${2:+-$2}"
