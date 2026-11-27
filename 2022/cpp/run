@@ -1,10 +1,17 @@
 #!/bin/sh
-# usage: ./run <day> [suffix]
-#   ./run 1        builds day1, runs it with stdin from inputs/day1
-#   ./run 1 test   same, with inputs/day1-test
+# usage: ./run <day> [input|example]
+#   ./run 3           builds day3, runs it on inputs/day3/input1
+#   ./run 3 example   same, with inputs/day3/example1
+# If <kind>2 exists (part 2 has a different file), runs `day3 1 < <kind>1` then `day3 2 < <kind>2`.
 set -e
 cd "$(dirname "$0")"
-day=${1:?usage: ./run <day> [suffix]}
+day=${1:?usage: ./run <day> [input|example]}
+kind=${2:-input}
+dir=inputs/day$day
 [ -f build/build.ninja ] || cmake -S . -B build -G Ninja > /dev/null
 cmake --build build --target "day$day"
-exec "./build/day$day" < "inputs/day$day${2:+-$2}"
+if [ -f "$dir/${kind}2" ]; then
+  "./build/day$day" 1 < "$dir/${kind}1"
+  exec "./build/day$day" 2 < "$dir/${kind}2"
+fi
+exec "./build/day$day" < "$dir/${kind}1"

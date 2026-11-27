@@ -17,7 +17,9 @@ int part2(vector<string> lines) {
   return 0;
 }
 
-int main() {
+// `./dayN` runs both parts; `./dayN 1` or `./dayN 2` runs one (see ./run)
+int main(int argc, char **argv) {
+  string part = argc > 1 ? argv[1] : "";
   string line;
   vector<string> lines;
 
@@ -25,6 +27,8 @@ int main() {
     lines.push_back(line);
   }
 
-  std::cout << "part1: " << part1(lines) << "\n";
-  std::cout << "part2: " << part2(lines) << "\n";
+  if (part != "2")
+    std::cout << "part1: " << part1(lines) << "\n";
+  if (part != "1")
+    std::cout << "part2: " << part2(lines) << "\n";
 }
