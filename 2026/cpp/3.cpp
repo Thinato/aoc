@@ -31,22 +31,26 @@ int part1(vector<string> lines) {
 int part2(vector<string> lines) {
   size_t squareCount = 0;
   // print("\n");
+  auto isTree = [&](size_t i, size_t j) {
+    return i >= 0 && i < lines.size() && j >= 0 && j < lines[i].size() &&
+           lines[i][j] == '#';
+  };
   for (size_t i = 0; i < lines.size(); i++) {
     for (size_t j = 0; j < lines[i].size(); j++) {
-      if (lines[i][j] == '#') {
+      if (isTree(i, j)) {
         for (size_t k = j + 1; k < lines[i].size(); k++) {
           size_t xDiff = k - j;
-          if (lines[i][k] == '#') {
-            if (lines[i + xDiff][j] == '#' && lines[i + xDiff][k] == '#') {
+          if (isTree(i, k)) {
+            if (isTree(i + xDiff, j) && isTree(i + xDiff, k)) {
               squareCount++;
               // print("i: {}, j: {}, k: {}, diff: {}\n", i, j, k, diff);
             }
           }
           for (size_t l = i + 1; l < lines.size(); l++) {
-            if (lines[l][k] == '#') {
+            if (isTree(l, k)) {
               size_t yDiff = l - i;
-              if (lines[i + xDiff][j - yDiff] == '#' &&
-                  lines[i + xDiff + yDiff][j - yDiff + xDiff] == '#') {
+              if (isTree(i + xDiff, j - yDiff) &&
+                  isTree(i + xDiff + yDiff, j - yDiff + xDiff)) {
                 squareCount++;
                 // print("i: {}, j: {}, k: {}, diff: {}\n", i, j, k, diff);
               }
